@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cisco Network Visualizer</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://unpkg.com/vis-network/styles/vis-network.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  <style>
+    #network-graph {
+      width: 100%;
+      height: 500px;
+      border: 1px solid #ccc;
+      margin-bottom: 20px;
+    }
+    /* Optional: style load info panel */
+    #load-recommendations {
+      max-height: 150px;
+      overflow-y: auto;
+      background-color: #fff3cd;
+      border: 1px solid #ffeeba;
+      padding: 10px;
+      margin-top: 20px;
+      border-radius: 5px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container my-4">
+    <h1 class="mb-4 text-center">Cisco Network Visualizer</h1>
+    <input type="text" id="device-search" class="form-control mb-3" placeholder="Search device..." />
+    <div id="network-graph"></div>
+    <div id="device-info" class="border p-3 my-3 d-none"></div>
+    <div id="info-panels" class="row">
+      <div class="col-md-6">
+        <h4>Network Nodes</h4>
+        <ul id="nodes-list" class="list-group"></ul>
+      </div>
+      <div class="col-md-6">
+        <h4>Network Edges</h4>
+        <ul id="edges-list" class="list-group"></ul>
+      </div>
+    </div>
+    <div class="mt-4">
+      <h4>Duplicate IPs</h4>
+      <ul id="duplicate-ips-list" class="list-group"></ul>
+    </div>
+    <div class="mt-4">
+      <h4>Simulation Logs</h4>
+      <pre id="logs" class="border p-3"></pre>
+    </div>
+
+    <!-- Performance & Load Management UI -->
+    <div class="mt-4">
+      <h4>Load Balancing Recommendations</h4>
+      <div id="load-recommendations" class="small text-dark"></div>
+    </div>
+
+    <!-- Ping Test UI -->
+    <div class="mt-4">
+      <h4>Ping Test</h4>
+      <div class="row g-2">
+        <div class="col">
+          <input id="ping-src" class="form-control" placeholder="Source device name" />
+        </div>
+        <div class="col">
+          <input id="ping-dst" class="form-control" placeholder="Destination device name" />
+        </div>
+        <div class="col">
+          <button id="ping-btn" class="btn btn-primary">Ping</button>
+        </div>
+      </div>
+      <div id="ping-result" class="mt-2"></div>
+    </div>
+    <!-- End Ping Test UI -->
+
+    <p id="error-message" class="text-danger mt-3 d-none">Error fetching network data</p>
+  </div>
+
+  <script src="https://unpkg.com/vis-network/standalone/umd/vis-network.min.js"></script>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

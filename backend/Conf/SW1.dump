@@ -1,0 +1,7 @@
+hostname SW1
+interface FastEthernet1/0
+ip address 172.16.0.2 255.255.255.0
+bandwidth 100
+interface FastEthernet1/1
+ip address 192.168.10.2 255.255.255.0
+bandwidth 100

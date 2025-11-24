@@ -1,0 +1,31 @@
+body {
+  background-color: #fefefe;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+h1 {
+  font-weight: 700;
+  color: #004578;
+}
+
+.list-group-item {
+  font-size: 1rem;
+}
+
+#network-graph {
+  background-color: #fff;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+  border-radius: 6px;
+}
+
+#device-info {
+  background: #f9f9f9;
+  border-radius: 6px;
+  box-shadow: 0 0 8px #ccc;
+}
+
+#device-search {
+  max-width: 400px;
+  margin: 0 auto 30px auto;
+  display: block;
+}

@@ -1,0 +1,13 @@
+hostname R3
+
+interface FastEthernet0/0
+ ip address 192.168.1.10 255.255.255.0
+ bandwidth 100
+
+interface FastEthernet0/1
+ ip address 10.0.0.1 255.255.255.252
+ bandwidth 200
+
+interface FastEthernet0/2
+ ip address 192.168.1.10 255.255.255.0  ! Duplicate IP intentionally
+ bandwidth 150
